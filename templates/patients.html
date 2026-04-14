@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary mb-4">Patient Risk Classification</h2>
+
+{% if results %}
+
+<!-- HIGH RISK -->
+<h4 class="text-danger mb-3">🔴 High Risk Patients</h4>
+<div class="row g-4 mb-5">
+{% for r in results if r.risk == "HIGH" %}
+<div class="col-lg-4 col-md-6">
+    <div class="card shadow-sm h-100 border-danger">
+        <div class="card-body">
+
+            <h6><strong>ID:</strong> {{ r.patient_id }}</h6>
+
+            <span class="badge bg-danger mb-2">HIGH RISK</span>
+
+            <p><strong>Probability:</strong> {{ r.probability }}%</p>
+
+            <a href="{{ url_for('patient_detail', patient_id=r.patient_id) }}"
+               class="btn btn-danger btn-sm mt-2">
+               Report
+            </a>
+
+        </div>
+    </div>
+</div>
+{% endfor %}
+</div>
+
+<!-- MODERATE -->
+<h4 class="text-warning mb-3">🟡 Moderate Risk Patients</h4>
+<div class="row g-4 mb-5">
+{% for r in results if r.risk == "MODERATE" %}
+<div class="col-lg-4 col-md-6">
+    <div class="card shadow-sm h-100 border-warning">
+        <div class="card-body">
+
+            <h6><strong>ID:</strong> {{ r.patient_id }}</h6>
+
+            <span class="badge bg-warning text-dark mb-2">MODERATE RISK</span>
+
+            <p><strong>Probability:</strong> {{ r.probability }}%</p>
+
+            <a href="{{ url_for('patient_detail', patient_id=r.patient_id) }}"
+               class="btn btn-warning btn-sm mt-2">
+               Report
+            </a>
+
+        </div>
+    </div>
+</div>
+{% endfor %}
+</div>
+
+<!-- LOW -->
+<h4 class="text-success mb-3">🟢 Low Risk Patients</h4>
+<div class="row g-4">
+{% for r in results if r.risk == "LOW" %}
+<div class="col-lg-4 col-md-6">
+    <div class="card shadow-sm h-100 border-success">
+        <div class="card-body">
+
+            <h6><strong>ID:</strong> {{ r.patient_id }}</h6>
+
+            <span class="badge bg-success mb-2">LOW RISK</span>
+
+            <p><strong>Probability:</strong> {{ r.probability }}%</p>
+
+            <a href="{{ url_for('patient_detail', patient_id=r.patient_id) }}"
+               class="btn btn-success btn-sm mt-2">
+               Report
+            </a>
+
+        </div>
+    </div>
+</div>
+{% endfor %}
+</div>
+
+{% else %}
+<div class="alert alert-info">
+    Please upload dataset to view patient results.
+</div>
+{% endif %}
+
+{% endblock %}

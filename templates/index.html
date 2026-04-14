@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-primary mb-3">Dashboard Overview</h2>
+
+<div class="card p-4 shadow-sm mb-4">
+    <h5>Upload Patient Dataset</h5>
+    <form method="POST" enctype="multipart/form-data">
+        <div class="row g-2">
+            <div class="col-md-8">
+                <input type="file" name="file" class="form-control">
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-primary w-100">Analyze</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<p class="text-muted">
+This AI system uses stacked ensemble learning to assist healthcare professionals
+in early cervical cancer risk detection.
+</p>
+
+{% endblock %}

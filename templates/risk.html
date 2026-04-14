@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary mb-4">Risk Analysis</h2>
+
+{% if results %}
+
+<!-- ================= SUMMARY CARDS ================= -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6>Total Patients</h6>
+            <h3>{{ results|length }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6>High Risk</h6>
+            <h3 class="text-danger">{{ high_count }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h6>Moderate Risk</h6>
+            <h3 class="text-warning">{{ moderate_count }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= CHART SECTION ================= -->
+<div class="row g-4">
+
+    <!-- BAR CHART -->
+    <div class="col-md-6">
+        <div class="card p-4 shadow-sm h-100">
+            <h5 class="mb-3">Risk Distribution (Bar Chart)</h5>
+            <div style="height:300px;">
+                <canvas id="riskBarChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIE CHART -->
+    <div class="col-md-6">
+        <div class="card p-4 shadow-sm h-100">
+            <h5 class="mb-3">Risk Distribution (Pie Chart)</h5>
+            <div style="height:300px;">
+                <canvas id="riskPieChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= CHART SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+const high = {{ high_count }};
+const moderate = {{ moderate_count }};
+const low = {{ safe_count }};
+
+// BAR CHART
+new Chart(document.getElementById("riskBarChart"), {
+    type: "bar",
+    data: {
+        labels: ["High", "Moderate", "Low"],
+        datasets: [{
+            label: "Number of Patients",
+            data: [high, moderate, low],
+            backgroundColor: [
+                "#dc3545",
+                "#ffc107",
+                "#28a745"
+            ]
+        }]
+    },
+    options: {
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+
+// PIE CHART
+new Chart(document.getElementById("riskPieChart"), {
+    type: "pie",
+    data: {
+        labels: ["High", "Moderate", "Low"],
+        datasets: [{
+            data: [high, moderate, low],
+            backgroundColor: [
+                "#dc3545",
+                "#ffc107",
+                "#28a745"
+            ]
+        }]
+    },
+    options: {
+        maintainAspectRatio: false
+    }
+});
+
+</script>
+
+{% else %}
+<div class="alert alert-info">
+    Please upload dataset from Dashboard.
+</div>
+{% endif %}
+
+{% endblock %}

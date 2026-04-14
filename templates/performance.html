@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-primary mb-4">Model Performance Comparison</h2>
+
+{% if ensemble_acc %}
+
+<!-- ================= METRIC CARDS (TOP) ================= -->
+<div class="row g-4 mb-4 text-center">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <h6>Ensemble Accuracy</h6>
+            <h3 class="text-primary">{{ ensemble_acc }}%</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <h6>Ensemble Precision</h6>
+            <h3 class="text-success">{{ ensemble_prec }}%</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <h6>Ensemble Recall</h6>
+            <h3 class="text-warning">{{ ensemble_rec }}%</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <h6>Ensemble F1 Score</h6>
+            <h3 class="text-danger">{{ ensemble_f1 }}%</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= ACCURACY COMPARISON BAR ================= -->
+<div class="card shadow-sm p-4 mb-4">
+    <h5 class="mb-3">Accuracy Comparison</h5>
+    <div style="height:350px;">
+        <canvas id="accuracyChart"></canvas>
+    </div>
+</div>
+
+<!-- ================= FULL METRICS TABLE ================= -->
+<div class="card shadow-sm p-4 mb-4">
+    <h5 class="mb-3">Detailed Metrics Comparison</h5>
+
+    <table class="table table-bordered text-center">
+        <thead class="table-light">
+            <tr>
+                <th>Model</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1 Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Random Forest</td>
+                <td>{{ rf_acc }}%</td>
+                <td>{{ rf_prec }}%</td>
+                <td>{{ rf_rec }}%</td>
+                <td>{{ rf_f1 }}%</td>
+            </tr>
+            <tr>
+                <td>XGBoost</td>
+                <td>{{ xgb_acc }}%</td>
+                <td>{{ xgb_prec }}%</td>
+                <td>{{ xgb_rec }}%</td>
+                <td>{{ xgb_f1 }}%</td>
+            </tr>
+            <tr>
+                <td>LightGBM</td>
+                <td>{{ lgbm_acc }}%</td>
+                <td>{{ lgbm_prec }}%</td>
+                <td>{{ lgbm_rec }}%</td>
+                <td>{{ lgbm_f1 }}%</td>
+            </tr>
+            <tr class="table-success fw-bold">
+                <td>Stacked Ensemble</td>
+                <td>{{ ensemble_acc }}%</td>
+                <td>{{ ensemble_prec }}%</td>
+                <td>{{ ensemble_rec }}%</td>
+                <td>{{ ensemble_f1 }}%</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<!-- ================= CONFUSION MATRIX ================= -->
+<div class="card shadow-sm p-4">
+    <h5 class="mb-4">Confusion Matrix (Ensemble)</h5>
+
+    <div class="confusion-matrix text-center">
+        <div class="matrix-box bg-success text-white">
+            <h6>True Negative</h6>
+            <h3>{{ tn }}</h3>
+        </div>
+        <div class="matrix-box bg-danger text-white">
+            <h6>False Positive</h6>
+            <h3>{{ fp }}</h3>
+        </div>
+        <div class="matrix-box bg-danger text-white">
+            <h6>False Negative</h6>
+            <h3>{{ fn }}</h3>
+        </div>
+        <div class="matrix-box bg-success text-white">
+            <h6>True Positive</h6>
+            <h3>{{ tp }}</h3>
+        </div>
+    </div>
+</div>
+
+<!-- ================= CHART SCRIPT ================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+new Chart(document.getElementById("accuracyChart"), {
+    type: "bar",
+    data: {
+        labels: ["Random Forest", "XGBoost", "LightGBM", "Ensemble"],
+        datasets: [{
+            label: "Accuracy (%)",
+            data: [{{ rf_acc }}, {{ xgb_acc }}, {{ lgbm_acc }}, {{ ensemble_acc }}],
+            backgroundColor: ["#0d6efd","#6610f2","#20c997","#dc3545"]
+        }]
+    },
+    options: {
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true, max: 100 } }
+    }
+});
+
+</script>
+
+{% else %}
+<div class="alert alert-info">
+    Upload dataset with target column to compute performance metrics.
+</div>
+{% endif %}
+
+{% endblock %}
